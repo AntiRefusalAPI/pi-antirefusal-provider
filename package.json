@@ -1,0 +1,13 @@
+{
+  "name": "pi-antirefusal-provider",
+  "version": "1.0.0",
+  "description": "DeepSeek V4.1 Flash 1214 for Pi: Original and Abliterated via Anti-Refusal Chat Completions",
+  "type": "module",
+  "private": true,
+  "keywords": ["pi-package", "pi-extension", "antirefusal", "deepseek", "abliterated", "uncensored"],
+  "repository": "github:AntiRefusalAPI/pi-antirefusal-provider",
+  "homepage": "https://antirefusal.com/en/docs#agent-settings",
+  "files": ["index.ts", "README.md"],
+  "pi": {"extensions": ["./index.ts"]},
+  "peerDependencies": {"@earendil-works/pi-coding-agent": ">=1.10.0 <2"}
+}
