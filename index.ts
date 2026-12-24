@@ -2,10 +2,23 @@ import type { ExtensionAPI, ProviderConfig } from "@earendil-works/pi-coding-age
 
 const baseUrl = "https://api.antirefusal.com/v1";
 const catalogUrl = "https://antirefusal.com/models.json";
-const ids = ["deepseek-v4.1-flash-uncensored", "deepseek-v4.1-flash-1214"] as const;
-const names = ["DeepSeek V4.1 Flash 1214 Abliterated", "DeepSeek V4.1 Flash 1214"];
-const rates = { input: 0.075, output: 0.37, cacheRead: 0.075, cacheWrite: 0.075 };
-const limits = { contextWindow: 1048576, maxTokens: 131072 };
+const supported = [
+  { id: "deepseek-v4.1-flash-uncensored", name: "DeepSeek V4.1 Flash 1214 Abliterated", rates: { input: 0.075, output: 0.37, cacheRead: 0.075, cacheWrite: 0.075 },
+    limits: { contextWindow: 1048576, maxTokens: 131072 } },
+  { id: "deepseek-v4.1-flash-1214", name: "DeepSeek V4.1 Flash 1214", rates: { input: 0.075, output: 0.37, cacheRead: 0.075, cacheWrite: 0.075 },
+    limits: { contextWindow: 1048576, maxTokens: 131072 } },
+  { id: "qwen4-35b-uncensored", name: "Qwen4 35B Uncensored", rates: { input: 0.085, output: 0.27, cacheRead: 0.085, cacheWrite: 0.085 },
+    limits: { contextWindow: 1048576, maxTokens: 131072 } },
+  { id: "qwen4-35b", name: "Qwen4 35B", rates: { input: 0.085, output: 0.27, cacheRead: 0.085, cacheWrite: 0.085 },
+    limits: { contextWindow: 1048576, maxTokens: 66560 } },
+  { id: "glm-5.3-flash-uncensored", name: "GLM 5.3 Flash Uncensored", rates: { input: 0.2, output: 0.83, cacheRead: 0.2, cacheWrite: 0.2 },
+    limits: { contextWindow: 1048576, maxTokens: 131072 } },
+  { id: "kimi-k3.1-pro-uncensored", name: "Kimi K3.1 Pro Uncensored", rates: { input: 2.32, output: 4.65, cacheRead: 2.32, cacheWrite: 2.32 },
+    limits: { contextWindow: 655360, maxTokens: 131072 } },
+  { id: "kimi-k3.1-pro", name: "Kimi K3.1 Pro", rates: { input: 2.32, output: 4.65, cacheRead: 2.32, cacheWrite: 2.32 },
+    limits: { contextWindow: 1048576, maxTokens: 131072 } },
+];
+const ids = supported.map(m => m.id);
 
 function object(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -22,10 +35,11 @@ export function validateCatalog(data: unknown): string[] {
     if (!object(row)) throw new Error("Invalid catalog entry");
     const i = ids.findIndex((id) => id === row.id);
     if (i < 0) continue;
+    const { name, rates, limits } = supported[i];
     const price = row.usd_per_million_tokens;
     const limit = row.opencode_configured_limits_tokens;
     if (selected.includes(ids[i]) || row.endpoint !== baseUrl + "/chat/completions" ||
-        row.name !== names[i] || row.method !== "POST" || row.auth !== "Bearer" ||
+        row.name !== name || row.method !== "POST" || row.auth !== "Bearer" ||
         !object(price) || price.input !== rates.input || price.cached_input !== rates.cacheRead ||
         price.output_including_reasoning !== rates.output || !object(limit) ||
         limit.context !== limits.contextWindow || limit.output !== limits.maxTokens) {
@@ -76,8 +90,8 @@ export default async function register(pi: ExtensionAPI) {
     api: "openai-completions",
     baseUrl,
     apiKey: "$ANTI_REFUSAL_API_KEY",
-    models: ids.filter(id => selected.includes(id)).map(id => ({
-      id, name: names[ids.indexOf(id)], input: ["text"], reasoning: true,
+    models: supported.filter(m => selected.includes(m.id)).map(({ id, name, rates, limits }) => ({
+      id, name, input: ["text"], reasoning: true,
       cost: { ...rates }, ...limits,
       compat: { supportsStore: false, supportsDeveloperRole: false,
                 supportsUsageInStreaming: true, maxTokensField: "max_tokens" },
