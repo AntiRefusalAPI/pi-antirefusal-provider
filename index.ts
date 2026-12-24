@@ -9,8 +9,6 @@ const supported = [
     limits: { contextWindow: 1048576, maxTokens: 131072 } },
   { id: "qwen4-35b-uncensored", name: "Qwen4 35B Uncensored", rates: { input: 0.085, output: 0.27, cacheRead: 0.085, cacheWrite: 0.085 },
     limits: { contextWindow: 1048576, maxTokens: 131072 } },
-  { id: "qwen4-35b", name: "Qwen4 35B", rates: { input: 0.085, output: 0.27, cacheRead: 0.085, cacheWrite: 0.085 },
-    limits: { contextWindow: 1048576, maxTokens: 66560 } },
   { id: "glm-5.3-flash-uncensored", name: "GLM 5.3 Flash Uncensored", rates: { input: 0.2, output: 0.83, cacheRead: 0.2, cacheWrite: 0.2 },
     limits: { contextWindow: 1048576, maxTokens: 131072 } },
   { id: "kimi-k3.1-pro-uncensored", name: "Kimi K3.1 Pro Uncensored", rates: { input: 2.32, output: 4.65, cacheRead: 2.32, cacheWrite: 2.32 },
