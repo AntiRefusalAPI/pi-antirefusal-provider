@@ -3,13 +3,15 @@ import type { ExtensionAPI, ProviderConfig } from "@earendil-works/pi-coding-age
 const baseUrl = "https://api.antirefusal.com/v1";
 const catalogUrl = "https://antirefusal.com/models.json";
 const supported = [
-  { id: "deepseek-v4.1-flash-uncensored", name: "DeepSeek V4.1 Flash 1214 Abliterated", rates: { input: 0.075, output: 0.37, cacheRead: 0.075, cacheWrite: 0.075 },
+  { id: "deepseek-v4.1-flash-uncensored", name: "DeepSeek V4.1 Flash 1214 Abliterated", rates: { input: 0.075, output: 0.15, cacheRead: 0.075, cacheWrite: 0.075 },
     limits: { contextWindow: 1048576, maxTokens: 131072 } },
   { id: "deepseek-v4.1-flash-1214", name: "DeepSeek V4.1 Flash 1214", rates: { input: 0.075, output: 0.37, cacheRead: 0.075, cacheWrite: 0.075 },
     limits: { contextWindow: 1048576, maxTokens: 131072 } },
   { id: "qwen4-35b-uncensored", name: "Qwen4 35B Uncensored", rates: { input: 0.085, output: 0.27, cacheRead: 0.085, cacheWrite: 0.085 },
     limits: { contextWindow: 1048576, maxTokens: 131072 } },
   { id: "glm-5.3-flash-uncensored", name: "GLM 5.3 Flash Uncensored", rates: { input: 0.2, output: 0.83, cacheRead: 0.2, cacheWrite: 0.2 },
+    limits: { contextWindow: 1048576, maxTokens: 131072 } },
+  { id: "glm-5.4-uncensored", name: "GLM 5.4 Uncensored", rates: { input: 2, output: 3.66, cacheRead: 2, cacheWrite: 2 },
     limits: { contextWindow: 1048576, maxTokens: 131072 } },
   { id: "kimi-k3.1-pro-uncensored", name: "Kimi K3.1 Pro Uncensored", rates: { input: 2.32, output: 4.65, cacheRead: 2.32, cacheWrite: 2.32 },
     limits: { contextWindow: 655360, maxTokens: 131072 } },

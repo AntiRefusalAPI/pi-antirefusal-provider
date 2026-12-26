@@ -1,7 +1,7 @@
 {
   "name": "pi-antirefusal-provider",
-  "version": "1.1.1",
-  "description": "Qwen4 35B Uncensored, DeepSeek V4.1 Flash, GLM 5.3 Flash and Kimi K3.1 Pro for Pi via Anti-Refusal Chat Completions",
+  "version": "1.2.0",
+  "description": "Anti-Refusal Chat Completions for Pi with optional model and price verification",
   "type": "module",
   "private": true,
   "keywords": ["pi-package", "pi-extension", "antirefusal", "deepseek", "qwen", "glm", "kimi", "abliterated", "uncensored"],
